@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">TC</div>
+    <ul class="nav-links">
+      <li><a href="./index.html" class="active">Beranda</a></li>
+      <li><a href="./form.html">Daftar</a></li>
+      <li><a href="./gallery.html">Galeri</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-badge"> Bergabung Sekarang</span>
+      <h1 class="hero-title">Tech<br/><em>Community</em></h1>
+      <p class="hero-desc">Komunitas teknologi terbuka untuk semua yang ingin belajar, berkolaborasi, dan berkembang bersama. Dari pemula hingga profesional — semua punya tempat di sini.</p>
+      <div class="hero-cta">
+        <a href="./form.html" class="btn btn-primary">Daftar Anggota</a>
+        <a href="./gallery.html" class="btn btn-outline">Lihat Galeri</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card" style="--delay:0s"><span>💻</span> Web Dev</div>
+      <div class="floating-card" style="--delay:0.4s"><span>🤖</span> AI / ML</div>
+      <div class="floating-card" style="--delay:0.8s"><span>📱</span> Mobile</div>
+      <div class="floating-card" style="--delay:1.2s"><span>🔐</span> Cybersec</div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat-item">
+      <span class="stat-num" id="countMembers">0</span>
+      <span class="stat-label">Anggota</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">Bidang Minat</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Event / Tahun</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3+</span>
+      <span class="stat-label">Kota</span>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="section-label">Tentang Kami</div>
+    <h2 class="section-title">Apa itu Tech Community?</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon">🌐</div>
+        <h3>Belajar Bersama</h3>
+        <p>Workshop, seminar, dan sesi diskusi rutin untuk semua level — dari pemula hingga expert.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">🤝</div>
+        <h3>Jaringan Luas</h3>
+        <p>Terhubung dengan ratusan profesional dan mahasiswa di bidang teknologi dari berbagai kota.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">🏆</div>
+        <h3>Proyek Nyata</h3>
+        <p>Kolaborasi dalam proyek open-source, hackathon, dan kompetisi bergengsi nasional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="members-section">
+    <div class="section-label">Data Anggota</div>
+    <h2 class="section-title">Daftar Anggota</h2>
+    <div class="table-wrapper">
+      <table class="members-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Nama</th><th>Email</th><th>Bidang Minat</th>
+          </tr>
+        </thead>
+        <tbody id="membersBody"></tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <a href="./form.html" class="btn btn-primary">+ Tambah Anggota</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">Tech Community</div>
+    <p>© 2025 Tech Community. Dibuat dengan Hati untuk para teknofil.</p>
+    <div class="footer-links">
+      <a href="./index.html">Beranda</a>
+      <a href="./form.html">Daftar</a>
+      <a href="./gallery.html">Galeri</a>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    function renderTable() {
+      const tbody = document.getElementById('membersBody');
+      tbody.innerHTML = '';
+      members.forEach((m, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${m.nama}</td><td>${m.email}</td><td><span class="badge">${m.minat}</span></td>`;
+        tbody.appendChild(tr);
+      });
+      animateCounter('countMembers', members.length);
+    }
+
+    function animateCounter(id, target) {
+      const el = document.getElementById(id);
+      let count = 0;
+      const step = Math.ceil(target / 30);
+      const interval = setInterval(() => {
+        count = Math.min(count + step, target);
+        el.textContent = count + '+';
+        if (count >= target) clearInterval(interval);
+      }, 40);
+    }
+
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('open');
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

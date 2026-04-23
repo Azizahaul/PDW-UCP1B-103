@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Anggota — Tech Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">TC</div>
+    <ul class="nav-links">
+      <li><a href="./index.html">Beranda</a></li>
+      <li><a href="./form.html" class="active">Daftar</a></li>
+      <li><a href="./gallery.html">Galeri</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-content">
+      <span class="hero-badge">📋 Formulir Pendaftaran</span>
+      <h1>Daftar Jadi<br/><em>Anggota</em></h1>
+      <p>Isi data kamu dan bergabunglah dengan ribuan tech enthusiast lainnya.</p>
+    </div>
+  </div>
+
+  <section class="form-section">
+    <div class="form-container">
+      <div class="form-card">
+        <h2 class="form-title">Data Diri</h2>
+
+        <div class="form-group">
+          <label for="nama">Nama Lengkap <span class="required">*</span></label>
+          <input type="text" id="nama" placeholder="Contoh: Andi Prasetyo" autocomplete="off" />
+          <span class="error-msg" id="errNama"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Alamat Email <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="Contoh: andi@email.com" autocomplete="off" />
+          <span class="error-msg" id="errEmail"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="minat">Bidang Minat <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select id="minat">
+              <option value="">-- Pilih Bidang Minat --</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Mobile Development">Mobile Development</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Cloud Computing">Cloud Computing</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Game Development">Game Development</option>
+              <option value="Blockchain">Blockchain</option>
+              <option value="IoT">Internet of Things (IoT)</option>
+              <option value="DevOps">DevOps</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <span class="error-msg" id="errMinat"></span>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-full" onclick="submitForm()">Daftar Sekarang →</button>
+          <a href="./index.html" class="btn btn-outline btn-full">← Kembali ke Beranda</a>
+        </div>
+      </div>
+
+      <div class="result-card" id="resultCard" style="display:none">
+        <div class="result-header">
+          <span class="result-icon">✅</span>
+          <h3>Pendaftaran Berhasil!</h3>
+        </div>
+        <div class="result-body" id="resultBody"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="daftarLagi()">Daftar Anggota Lain</button>
+          <a href="./index.html" class="btn btn-outline">Lihat Semua Anggota</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="session-section" id="sessionSection" style="display:none">
+    <div class="section-label">Sesi Ini</div>
+    <h2 class="section-title">Anggota Baru (Sesi Ini)</h2>
+    <p class="section-sub">Data berikut tersimpan sementara di array JavaScript selama sesi browser ini.</p>
+    <div class="table-wrapper">
+      <table class="members-table">
+        <thead>
+          <tr><th>#</th><th>Nama</th><th>Email</th><th>Bidang Minat</th></tr>
+        </thead>
+        <tbody id="sessionBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">Tech Community</div>
+    <p>© 2025 Tech Community. Dibuat dengan ❤️ untuk para teknofil.</p>
+    <div class="footer-links">
+      <a href="./index.html">Beranda</a>
+      <a href="./form.html">Daftar</a>
+      <a href="./gallery.html">Galeri</a>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    const newMembers = [];
+
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('open');
+    }
+
+    function validate() {
+      let valid = true;
+      const nama  = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const minat = document.getElementById('minat').value;
+
+      document.getElementById('errNama').textContent  = '';
+      document.getElementById('errEmail').textContent = '';
+      document.getElementById('errMinat').textContent = '';
+
+      if (!nama) { document.getElementById('errNama').textContent = '⚠ Nama tidak boleh kosong.'; valid = false; }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) { document.getElementById('errEmail').textContent = '⚠ Email tidak boleh kosong.'; valid = false; }
+      else if (!emailRegex.test(email)) { document.getElementById('errEmail').textContent = '⚠ Format email tidak valid.'; valid = false; }
+
+      if (!minat) { document.getElementById('errMinat').textContent = '⚠ Pilih bidang minat terlebih dahulu.'; valid = false; }
+
+      return valid;
+    }
+
+    function submitForm() {
+      if (!validate()) return;
+
+      const nama  = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const minat = document.getElementById('minat').value;
+
+      newMembers.push({ nama, email, minat });
+      tambahAnggota(nama, email, minat);
+
+      const resultCard = document.getElementById('resultCard');
+      resultCard.style.display = 'block';
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      document.getElementById('resultBody').innerHTML = `
+        <div class="result-row"><span>Nama</span><strong>${nama}</strong></div>
+        <div class="result-row"><span>Email</span><strong>${email}</strong></div>
+        <div class="result-row"><span>Bidang Minat</span><strong><span class="badge">${minat}</span></strong></div>
+      `;
+
+      renderSessionTable();
+      document.getElementById('nama').value  = '';
+      document.getElementById('email').value = '';
+      document.getElementById('minat').value = '';
+    }
+
+    function renderSessionTable() {
+      document.getElementById('sessionSection').style.display = 'block';
+      const tbody = document.getElementById('sessionBody');
+      tbody.innerHTML = '';
+      newMembers.forEach((m, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${m.nama}</td><td>${m.email}</td><td><span class="badge">${m.minat}</span></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function daftarLagi() {
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('nama').focus();
+    }
+  </script>
+</body>
+</html>
